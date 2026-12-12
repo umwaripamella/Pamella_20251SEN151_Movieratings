@@ -50,7 +50,19 @@ The database will contain the following main tables:
 - **Exception Handling:** For handling invalid data and database errors.
 
 ## 7. Planned Innovation
-The project will use **Oracle Application Express (APEX)** to develop an interactive user interface connected to the Oracle database. Users will be able to interact with movie information and view rating and genre analysis through dashboards.
+
+During the initial project proposal, Oracle Application Express (APEX) was selected as the planned tool for developing an interactive user interface connected to the Oracle database.
+
+During implementation (Phase VII), the project adopted **Python Streamlit** instead of Oracle APEX. Streamlit was selected to provide an interactive analytics dashboard connected directly to the existing Oracle Database 21c Pluggable Database (PDB) using the python-oracledb driver.
+
+The final dashboard allows users to:
+- View total ratings, movies and users.
+- Analyze average movie ratings and rating distributions.
+- Identify the top 10 most-rated movies.
+- Explore ratings by movie genre.
+- Search for movies.
+
+The change from APEX to Streamlit was documented as an implementation decision. The database business rules and security restrictions remain enforced in Oracle PL/SQL.
 
 ## 8. Expected Results
 A functional Oracle database system that organizes movie information and ratings, generates useful reports, identifies highly rated movies and popular genres, and displays movie analysis through an interactive dashboard.
