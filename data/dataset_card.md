@@ -36,10 +36,7 @@ rating value, and timestamp.
 - u.occupation – occupation categories
 
 ## Data Quality Assessment
-Data quality checks will be performed during Phase II. The findings,
-including missing values, duplicate records, and inconsistent values,
-will be recorded here before cleaning. No cleaning will be performed
-during Phase II.
+Data quality inspection and validation were carried out during the data preparation and loading phases. The source files were reviewed, and the data was loaded into the Oracle database tables. SQL queries and validation checks were used to verify the loaded records and database contents. The dataset's original structure and information were retained for the project. Any additional records resulting from testing will be identified separately from the original MovieLens dataset.
 
 ## Privacy
 The dataset uses user IDs rather than real names. The user information
