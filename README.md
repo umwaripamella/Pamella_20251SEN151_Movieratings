@@ -79,3 +79,72 @@ Movie Rating Submission and Analysis Process.
 
 ### Phase I Summary
 The process describes how users browse movies, select a movie, submit a rating, and receive movie and genre analysis. The system validates ratings, stores valid ratings in the database, retrieves rating data for analysis, and displays the results.
+
+## Phase VII – Documentation, Innovation and Presentation
+
+### 1. Innovation: Interactive Analytics Dashboard
+
+The project includes an interactive analytics dashboard developed using Python and Streamlit. It connects directly to the Oracle Database 21c PDB using the python-oracledb driver.
+
+**Dashboard features:**
+- Displays total ratings, movies and users.
+- Calculates the average movie rating.
+- Visualizes rating distribution.
+- Displays the top 10 most-rated movies.
+- Analyzes ratings by movie genre.
+- Allows users to search for movies.
+
+**Technologies used:**
+- Python
+- Streamlit
+- Oracle Database 21c
+- python-oracledb
+- Pandas
+- Plotly
+
+**Implementation decision:** Oracle APEX was initially proposed during project planning. Streamlit was selected for the final implementation to provide an interactive Python interface connected directly to the existing Oracle PDB.
+
+**Documentation and evidence:**
+- [Innovation Dashboard Documentation](innovation/README.md)
+- [Dashboard Source Code](innovation/app.py)
+- [Python Dependencies](innovation/requirements.txt)
+- [Dashboard Screenshots](innovation/screenshots/)
+
+### 2. Data Pipeline
+
+The data pipeline illustrates the movement of MovieLens data from the original dataset through database design, data loading, PL/SQL processing, security controls and the final analytics dashboard.
+
+**Pipeline stages:**
+1. MovieLens 100K dataset.
+2. Data inspection, normalization and database design.
+3. Oracle Database 21c PDB configuration.
+4. Data preparation, loading and validation.
+5. PL/SQL procedures, functions, packages and analytical queries.
+6. Triggers, business rules, access control and auditing.
+7. Streamlit dashboard integration.
+8. Movie ratings and genre analytics.
+
+**Pipeline diagram:** [View Data Pipeline](docs/pipeline/data_pipeline.png)
+
+### 3. Security and Business Rules
+
+Database business rules remain implemented in Oracle PL/SQL. Triggers enforce the defined restrictions and auditing records permitted and rejected operations. Security testing and SQL Trace analysis are documented in the Phase VI reports.
+
+### 4. Innovation Security
+
+The dashboard reads data directly from the Oracle PDB. Database credentials are stored locally in Streamlit secrets and are excluded from the public repository. The dashboard does not replace or bypass database-level business rules.
+
+### 5. Future Improvements
+
+- Introduce additional interactive analytics and visual reports.
+- Improve dashboard filtering and reporting capabilities.
+- Extend database monitoring and security reporting.
+- Explore additional movie recommendation features.
+
+### 6. Phase VII Deliverables
+
+- Interactive Streamlit dashboard connected to Oracle.
+- Dashboard source code and dependency documentation.
+- Dashboard screenshots.
+- Data pipeline diagram.
+- Updated project documentation and final presentation.
