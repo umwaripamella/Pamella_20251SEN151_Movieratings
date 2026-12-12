@@ -1,0 +1,129 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Sat Dec 12 12:33:36 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\APP\ORACLE\diag\rdbms\orcl\orcl\trace\orcl_ora_7280_PHASE6_TX2.trc
+Sort options: default
+
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SELECT
+    MOVIE_ID,
+    COUNT(*) AS TOTAL_RATINGS,
+    ROUND(AVG(RATING), 2) AS AVERAGE_RATING
+FROM RATING
+GROUP BY MOVIE_ID
+ORDER BY TOTAL_RATINGS DESC
+FETCH FIRST 20 ROWS ONLY
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.01          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        3      0.02       0.03          0        373          0          20
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        5      0.02       0.05          0        373          0          20
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+        20         20         20  SORT ORDER BY (cr=373 pr=0 pw=0 time=39773 us starts=1 cost=116 size=1300 card=20)
+        20         20         20   VIEW  (cr=373 pr=0 pw=0 time=39701 us starts=1 cost=115 size=1300 card=20)
+        20         20         20    WINDOW SORT PUSHED RANK (cr=373 pr=0 pw=0 time=37737 us starts=1 cost=115 size=11774 card=1682)
+      1682       1682       1682     HASH GROUP BY (cr=373 pr=0 pw=0 time=36506 us starts=1 cost=115 size=11774 card=1682)
+    100001     100001     100001      TABLE ACCESS FULL RATING (cr=373 pr=0 pw=0 time=8372 us starts=1 cost=103 size=700007 card=100001)
+
+********************************************************************************
+
+SQL ID: 8ggw94h7mvxd7 Plan Hash: 0
+
+COMMIT
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 108  
+********************************************************************************
+
+SQL ID: 0pgs023t72bmb Plan Hash: 0
+
+ALTER SESSION SET SQL_TRACE = FALSE
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 108  
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        3      0.00       0.01          0          0          0           0
+Execute      3      0.00       0.00          0          0          0           0
+Fetch        3      0.02       0.03          0        373          0          20
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        9      0.02       0.05          0        373          0          20
+
+Misses in library cache during parse: 1
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        0      0.00       0.00          0          0          0           0
+Execute      0      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        0      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+
+    3  user  SQL statements in session.
+    0  internal SQL statements in session.
+    3  SQL statements in session.
+********************************************************************************
+Trace file: C:\APP\ORACLE\diag\rdbms\orcl\orcl\trace\orcl_ora_7280_PHASE6_TX2.trc
+Trace file compatibility: 12.2.0.0
+Sort options: default
+
+       1  session in tracefile.
+       3  user  SQL statements in trace file.
+       0  internal SQL statements in trace file.
+       3  SQL statements in trace file.
+       3  unique SQL statements in trace file.
+      78  lines in trace file.
+       2  elapsed seconds in trace file.
+
+
