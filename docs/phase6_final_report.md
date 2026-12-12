@@ -142,3 +142,12 @@ The implementation and test results are supported by SQL scripts, reports, and s
 The phase provided practical experience in Oracle PL/SQL programming, database security, auditing, transaction testing, and SQL performance analysis.
 
 The work completed demonstrates the application of database programming and administration concepts to the project.
+## 11. Honest Feedback and Areas for Improvement
+
+The implementation of Phase VI successfully demonstrated business rule enforcement, trigger programming, auditing, SQL performance analysis, and security testing.
+
+One challenge was configuring and testing the database restrictions, particularly the weekday and public holiday rules. SQL Trace files also required processing with TKPROF before meaningful comparisons could be made.
+
+The security test demonstrated that invalid character input was rejected when a numeric user ID was expected. Further testing with additional malicious inputs and more comprehensive security scenarios would strengthen the security assessment.
+
+Although the main requirements were demonstrated, future improvements could include more detailed audit information, additional security tests, and performance comparisons using a wider range of queries.
